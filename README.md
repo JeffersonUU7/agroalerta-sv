@@ -11,11 +11,23 @@
 </p>
 
 Plataforma web orientada a eventos (EDA) para prevención de riesgos agrícolas en el departamento de Morazán, El Salvador. Combina la viabilidad de cultivo por distrito (referencia CENTA), la condición climática por distrito (Open-Meteo) y los datos de siembra del agricultor para estimar rendimiento, riesgo y recomendaciones.
-**v1.2 en `dev`.** v1.0 y v1.1 están desplegadas. Incluye autenticación, viabilidad CENTA, clima por distrito, siembra, estimación de costos, proyección, recomendaciones, reporte persistido, historial, modo oscuro y correo real (desactivado por configuración).
+**Versión 1.2.** Incluye autenticación, viabilidad CENTA, clima por distrito, siembra, estimación de costos, proyección, recomendaciones, reporte persistido, historial, modo oscuro y correo real (desactivado por configuración).
 
 **Despliegue:** frontend en Vercel, backend en Render y Postgres en Neon. Detalle en [`docs/deployment.md`](docs/deployment.md). El resto de la documentación está en [`docs/INDEX.md`](docs/INDEX.md).
 
 > Capturas de login, registro y dashboard pendientes de añadir; no hay imágenes en el repositorio todavía.
+
+## Equipo
+
+Proyecto desarrollado en grupo por Yonathan Sánchez, Alexander Zelaya, Smith Méndez y Jefferson Requeno.
+
+**Aporte de Jefferson Requeno** ([@JeffersonUU7](https://github.com/JeffersonUU7)):
+
+- Verificación de correo simulada con token de un solo uso.
+- Servicio de consulta de viabilidad de cultivos por distrito.
+- Coordenadas por distrito: migración, datos de referencia, validación y carga.
+- Cliente de Open-Meteo por distrito, con lluvia reciente y normal de 30 días.
+- Modelo de datos de siembra y su migración.
 
 ## Stack
 
@@ -29,17 +41,15 @@ Plataforma web orientada a eventos (EDA) para prevención de riesgos agrícolas 
 
 - Node.js 22.x. El frontend exige 22.22.3 o superior; el backend funciona desde 20.19
 - Docker solo si se usa la base MySQL histórica; el flujo actual usa Neon
-- Git, con acceso al repositorio (privado)
+- Git
 
 ## Instalación
 
 Los comandos de `docker compose` se corren desde la raíz del repo; los de `npm` y `npx`, dentro de `backend/` o `frontend/`. La guía ampliada del entorno está en [`docs/workflow.md`](docs/workflow.md), sección 5.
 
 ```bash
-# 1. Clonar el repositorio (privado)
-git clone git@github.com:YonaZakkart/agroalerta-sv.git
-# Alternativa por HTTPS, con un token de acceso personal:
-# git clone https://github.com/YonaZakkart/agroalerta-sv.git
+# 1. Clonar el repositorio
+git clone https://github.com/JeffersonUU7/agroalerta-sv.git
 cd agroalerta-sv
 
 # 2. Backend: instalar dependencias
